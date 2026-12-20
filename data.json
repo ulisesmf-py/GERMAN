@@ -1,0 +1,38 @@
+{
+"units":[
+{"name":"Cómo estoy y cómo soy","words":["müde|cansado|cansada|e","glücklich|feliz||e","krank|enfermo|enferma|e","fertig|listo|lista|e","traurig|triste||e","wütend|enojado|enojada|e","nervös|nervioso|nerviosa|e","ruhig|tranquilo|tranquila|e","beschäftigt|ocupado|ocupada|e","bereit|preparado|preparada|e","freundlich|amable||s","nett|simpático|simpática|s","klug|inteligente||s","fleißig|trabajador|trabajadora|s","pünktlich|puntual||s","neugierig|curioso|curiosa|s","schön|bonito|bonita|s","groß|alto|alta|s","klein|pequeño|pequeña|s","lustig|divertido|divertida|s","mutig|valiente||s","stark|fuerte||s"]},
+{"name":"¿Dónde estoy?","words":["zu Hause|en casa||p","hier|aquí||p","da|allí||p","in der Schule|en la escuela||p","im Park|en el parque||p","im Kino|en el cine||p","bei der Arbeit|en el trabajo||p","in Mexiko|en México||p","in der Küche|en la cocina||p","im Café|en el café||p","am Strand|en la playa||p","in Deutschland|en Alemania||p","im Garten|en el jardín||p","in der Stadt|en la ciudad||p","im Restaurant|en el restaurante||p","im Bett|en la cama||p"]},
+{"name":"Para ti: sentimientos de pareja","words":["verliebt|enamorado|enamorada|e","stolz|orgulloso|orgullosa|e","zufrieden|satisfecho|satisfecha|e","überrascht|sorprendido|sorprendida|e","allein|solo|sola|e","aufgeregt|emocionado|emocionada|e","sicher|seguro|segura|e","wach|despierto|despierta|e","ehrlich|honesto|honesta|s","lieb|cariñoso|cariñosa|s","süß|lindo|linda|s","romantisch|romántico|romántica|s","kreativ|creativo|creativa|s"]}
+],
+"phrases":[
+{"de":"Du bist schön.","es":"Eres hermoso/a.","l":1},
+{"de":"Du bist nett.","es":"Eres simpático/a.","l":1},
+{"de":"Du bist klug und lustig.","es":"Eres inteligente y divertido/a.","l":1},
+{"de":"Du bist mutig.","es":"Eres valiente.","l":1},
+{"de":"Ich bin glücklich mit dir.","es":"Soy feliz contigo.","l":1},
+{"de":"Ich bin gern bei dir.","es":"Me gusta estar contigo.","l":2},
+{"de":"Du bist hier und ich bin glücklich.","es":"Estás aquí y soy feliz.","l":2},
+{"de":"Wir sind zusammen im Kino.","es":"Estamos juntos en el cine.","l":2},
+{"de":"Ich bin immer für dich da.","es":"Siempre estoy para ti.","l":2},
+{"de":"Ich bin verliebt.","es":"Estoy enamorado/a.","l":3},
+{"de":"Ich bin stolz auf dich.","es":"Estoy orgulloso/a de ti.","l":3},
+{"de":"Du bist süß.","es":"Eres lindo/a.","l":3},
+{"de":"Du bist ehrlich und lieb.","es":"Eres honesto/a y cariñoso/a.","l":3},
+{"de":"Wir sind verliebt und glücklich.","es":"Estamos enamorados y felices.","l":3},
+{"de":"Wir sind ein gutes Team.","es":"Somos un buen equipo.","l":3}
+],
+"motiv":[
+"Hoy tu varita es tu voz: di cada palabra como si fuera un hechizo.",
+"Hasta la aventura más grande empezó con una carta. Tus 20 minutos de hoy son la tuya.",
+"Un pequeño Alohomora cada día termina abriendo la puerta del alemán.",
+"Las pociones salen con paciencia, y los idiomas también.",
+"Cada repaso es una clase de Encantamientos: la práctica hace que el hechizo salga solo.",
+"Lo difícil es cruzar al andén 9¾. Tú ya lo cruzaste al abrir esta página.",
+"El Sombrero Seleccionador no elige idiomas, pero tú sí: hoy eliges practicar.",
+"Tu casa gana puntos cuando practicas, y tu pareja también.",
+"Un buen patronus del estudiante se llama constancia.",
+"Ningún mago nació sabiendo hechizos. Hoy sumas uno más.",
+"Los mejores equipos de Hogwarts se apoyan entre sí; ustedes estudian juntos.",
+"Avanzar despacio también es avanzar: hoy toca dominar lo de ayer."
+]
+}
