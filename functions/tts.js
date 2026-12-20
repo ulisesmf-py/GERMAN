@@ -18,6 +18,12 @@ export async function onRequestGet({ request, env }) {
   let audio = await env.AUDIO.get(key, 'arrayBuffer');
 
   if (!audio) {
+    // Tope mensual: si se acerca a la cuota gratuita de Google, deja de generar (la página usa la voz del navegador)
+    const ukey = 'usage:' + new Date().toISOString().slice(0, 7);
+    const used = parseInt((await env.AUDIO.get(ukey)) || '0', 10);
+    if (used + t.length > parseInt(env.MAX_CHARS || '900000', 10)) {
+      return new Response('límite mensual', { status: 429 });
+    }
     const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': env.GOOGLE_TTS_KEY },
@@ -31,6 +37,7 @@ export async function onRequestGet({ request, env }) {
     const { audioContent } = await r.json();
     audio = Uint8Array.from(atob(audioContent), c => c.charCodeAt(0)).buffer;
     await env.AUDIO.put(key, audio);
+    await env.AUDIO.put(ukey, String(used + t.length), { expirationTtl: 3456000 });
   }
 
   return new Response(audio, {
