@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zusammen sein</title>
+<meta name="description" content="Alemán en pareja: 20 minutos al día con el verbo sein, audio, casas mágicas y frases románticas.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--w:#740001;--g:#1a472a;--au:#d3a625;--ag:#b8bcc4;--bg:#14100d;--card:#211a16;--ink:#efe6d2;--mut:#a89a82;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.45 'EB Garamond',Georgia,serif}
+#app{max-width:560px;margin:0 auto;padding:0 16px 60px}
+.top{margin:0 -16px 8px;padding:22px 16px 16px;background:linear-gradient(110deg,var(--w) 50%,var(--g) 50%);border-bottom:3px solid var(--au)}
+h1,h2,.big,.btn{font-family:'Cinzel Decorative',Georgia,serif}
+h1{font-size:28px;margin:0 0 6px;color:var(--au)}h2{font-size:16px;margin:24px 0 8px;color:var(--au)}
+.mut{color:var(--mut);font-size:16px}.row{display:flex;gap:10px}.row>*{flex:1}
+.card{background:var(--card);border:1px solid #3a2f26;border-radius:10px;padding:16px;margin:10px 0}
+button,input,select{font:inherit;color:inherit}
+.btn{border:2px solid var(--au);border-radius:10px;padding:12px 14px;background:var(--w);color:var(--ink);font-size:14px;cursor:pointer;width:100%;transition:transform .1s}
+.btn:active{transform:scale(.97)}.btn.alt{background:var(--g);border-color:var(--ag)}.btn.sun{background:var(--au);color:#14100d}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.tile:focus-visible,.fc:focus-visible{outline:3px solid var(--ag);outline-offset:2px}
+input,select{width:100%;padding:11px;border-radius:10px;border:2px solid var(--mut);background:var(--card);margin:6px 0}
+.sess{display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #3a2f26;width:100%;text-align:left;background:var(--card);border-radius:10px;padding:14px;margin:8px 0}
+.dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--au);font-family:'Cinzel Decorative',serif}.dot.ok{background:var(--au);color:#14100d}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{border-radius:10px;padding:10px 4px;text-align:center;font-weight:600;border:2px solid #3a2f26}.tile small{display:block;font-weight:400;color:var(--mut)}.tile.full{border-color:var(--au)}
+.strip{display:flex;gap:5px}.sq{flex:1;aspect-ratio:1;border-radius:6px;background:var(--card)}.sq.h1{background:var(--ag)}.sq.h2{background:var(--au)}
+.bar{height:9px;border-radius:9px;background:#3a2f26;overflow:hidden}.bar i{display:block;height:100%;background:var(--au)}
+.big{font-size:26px;text-align:center;margin:10px 0}
+.fc{min-height:230px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px}
+.ic{background:none;border:0;font-size:22px;cursor:pointer;vertical-align:middle}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.opts .btn{padding:14px 2px}
+.good{color:#6fd39a}.bad{color:#ff8a8a}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;margin-top:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+// Pega aquí la configuración de tu app web de Firebase (vacía = solo guarda en este dispositivo)
+const FB={apiKey:"",authDomain:"",projectId:"",appId:""};
+const P=[{k:'ich',de:'ich',es:'yo',v:0,g:'x',pl:0,f:'bin'},{k:'du',de:'du',es:'tú',v:1,g:'x',pl:0,f:'bist'},
+{k:'er',de:'er',es:'él',v:2,g:'m',pl:0,f:'ist'},{k:'sie',de:'sie',es:'ella',v:2,g:'f',pl:0,f:'ist'},
+{k:'es',de:'es',es:'eso',v:2,g:'m',pl:0,f:'ist'},{k:'wir',de:'wir',es:'nosotros',v:3,g:'x',pl:1,f:'sind'},
+{k:'ihr',de:'ihr',es:'ustedes',v:5,g:'x',pl:1,f:'seid'},{k:'sie2',de:'sie',es:'ellos/ellas',v:5,g:'x',pl:1,f:'sind'},
+{k:'Sie',de:'Sie',es:'usted',v:2,g:'x',pl:0,f:'sind'}];
+const SER=['soy','eres','es','somos','sois','son'],ESTAR=['estoy','estás','está','estamos','estáis','están'],FORMS=['bin','bist','ist','sind','seid'];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sh=a=>[...a].sort(()=>Math.random()-.5),cap=s=>s[0].toUpperCase()+s.slice(1),rnd=a=>a[Math.floor(Math.random()*a.length)];
+const dk=d=>d.toLocaleDateString('sv'),today=()=>dk(new Date()),yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dk(d)},dnum=()=>Math.floor(new Date(today()).getTime()/864e5);
+const pl=w=>/z$/.test(w)?w.slice(0,-1)+'ces':/[aeiou]$/.test(w)?w+'s':w+'es';
+function sp(p,w){const v=(w.t=='s'?SER:ESTAR)[p.v];let a=w.m,b=w.f;if(p.pl&&w.t!='p'){a=pl(a);b=b&&pl(b)}
+const adj=!b||a===b||p.g=='m'?a:p.g=='f'?b:(()=>{let i=0;while(a[i]===b[i])i++;return a+'/'+b.slice(i)})();return p.es+' '+v+' '+adj}
+const ger=(p,w)=>cap(p.de)+' '+p.f+' '+w.de+'.';
+// Audio: 1) voz neuronal de Google Cloud vía /tts (functions/tts.js, cacheada en KV) 2) voz alemana del navegador como respaldo
+const slug=t=>t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+function tts(t){const s=window.speechSynthesis;if(!s)return;const r=/Natural|Google|Katja|Anna/,v=s.getVoices().filter(x=>x.lang.startsWith('de')).sort((a,b)=>r.test(b.name)-r.test(a.name))[0],u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;if(v)u.voice=v;s.cancel();s.speak(u)}
+function say(t){const a=new Audio('/tts?t='+encodeURIComponent(t));a.onerror=()=>tts(t);a.play().catch(()=>{})}
+const spk=t=>`<button class=ic aria-label="Escuchar" data-t="${esc(t)}" onclick="event.stopPropagation();say(this.dataset.t)">🔊</button>`;
+
+let DATA,ALL=[],M={},cfg=JSON.parse(localStorage.getItem('zs_cfg')||'null'),S,others=[],db,fs,Q,i,tm,t0;
+async function boot(){try{DATA=await (await fetch('data.json')).json()}catch(e){app.textContent='No se pudo cargar data.json. Abre la página desde un servidor (Cloudflare o python -m http.server).';return}
+DATA.units.forEach((u,k)=>u.words.forEach(l=>{const[de,m,f,t]=l.split('|'),x={de,m,f,t,u:k};ALL.push(x);M[de]=x}));cfg?load():setup()}
+async function initFB(){if(!FB.apiKey)return;const a=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+fs=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');db=fs.getFirestore(a.initializeApp(FB))}
+async function load(){try{await initFB()}catch(e){db=null}
+S=Object.assign({xp:0,streak:0,lastDay:'',days:{},words:{},pron:{},ptr:0,nd:0},JSON.parse(localStorage.getItem('zs2_'+cfg.code+cfg.name)||'null'));S.house=cfg.house;
+if(db)try{const s=await fs.getDocs(fs.collection(db,'pairs',cfg.code,'players'));others=[];
+s.forEach(d=>d.id==cfg.name?Object.assign(S,d.data()):others.push({name:d.id,...d.data()}))}catch(e){}
+home()}
+async function save(){localStorage.setItem('zs2_'+cfg.code+cfg.name,JSON.stringify(S));
+if(db)try{await fs.setDoc(fs.doc(db,'pairs',cfg.code,'players',cfg.name),S)}catch(e){}}
+
+function setup(){app.innerHTML=`<div class=top><h1>Zusammen sein</h1><div>Estar juntos y aprender a ser/estar: en alemán ambos son <b>sein</b>.</div></div>
+<div class=card><label>Tu nombre<input id=n autocomplete=off></label><label>Código de pareja (el mismo para los dos)<input id=c autocomplete=off></label>
+<label>Tu casa<select id=h><option value=g>Gryffindor · vino y dorado</option><option value=s>Slytherin · verde y plata</option></select></label>
+<button class=btn onclick="go()">Entrar a Hogwarts</button></div>`}
+function go(){const n=$('#n').value.trim(),c=$('#c').value.trim().toLowerCase();if(!n||!c)return;cfg={name:n,code:c,house:$('#h').value};localStorage.setItem('zs_cfg',JSON.stringify(cfg));load()}
+
+const day=()=>{const t=today();return S.days[t]=S.days[t]||{w:0,s:0,a:0,b:0}};
+const lvl=()=>(ALL[Math.max(0,S.ptr-1)]||ALL[0]).u+1;
+const learned=o=>Object.values(o.words||{}).filter(x=>x.b>=3).length;
+const pad=(a,n=10)=>{const r=[];for(let k=0;r.length<n&&a.length;k++)r.push(a[k%a.length]);return r};
+const phr=()=>{const l=DATA.phrases.filter(x=>x.l<=lvl());return l[dnum()%l.length]};
+// Ritmo lento: 4 palabras nuevas al día + repaso; cada 7º día es de repaso sin palabras nuevas
+function deck(){const D=day();if(!D.deck){const n=S.nd%7==6?0:4,nw=ALL.slice(S.ptr,S.ptr+n).map(x=>x.de);S.ptr+=nw.length;
+const rv=sh(ALL.map(x=>x.de).filter(d=>S.words[d]&&S.words[d].b<4&&!nw.includes(d))).sort((a,b)=>S.words[a].b-S.words[b].b);
+D.deck=sh([...nw,...rv].slice(0,10))}return D}
+
+function home(){clearInterval(tm);const D=day(),all=[{name:cfg.name,...S},...others],mx=Math.max(1,...all.map(p=>p.xp||0)),u=lvl()-1,[gn,gv]=learned(S)<500?['A1',500]:['A2',1200],ph=phr();
+const hc=h=>h=='s'?'var(--g)':'var(--w)',strip=[...Array(14)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-13+k);const x=S.days[dk(d)]||{};return`<div class="sq h${(x.a?1:0)+(x.b?1:0)}" title="${dk(d)}"></div>`}).join('');
+app.innerHTML=`<div class=top><h1>Zusammen sein</h1><div style="font-style:italic">${DATA.motiv[dnum()%DATA.motiv.length]}</div></div>
+<h2>Hoy · 20 minutos</h2>${S.nd%7==6&&!D.deck?'<div class=mut>Hoy es día de repaso: sin palabras nuevas.</div>':''}
+<button class=sess onclick="s1()"><span class="dot ${D.a?'ok':''}">${D.a?'✓':'1'}</span><span><b>Vocabulario</b><br><span class=mut>4 palabras nuevas y repaso · 10 min</span></span></button>
+<button class=sess onclick="s2()"><span class="dot ${D.b?'ok':''}">${D.b?'✓':'2'}</span><span><b>Oraciones con sein</b><br><span class=mut>10 oraciones con las palabras de hoy · 10 min</span></span></button>
+<div class=card><div class=mut>Frase romántica de hoy</div><div class=big>${ph.de} ${spk(ph.de)}</div><div class=mut style="text-align:center">${ph.es}</div></div>
+<h2>Copa de las casas</h2>${all.map(p=>`<div class=card style="border-left:6px solid ${hc(p.house)};padding:12px"><b>${esc(p.name)}</b> · ${p.house=='s'?'Slytherin':'Gryffindor'} · 🔥 ${p.streak||0} días<div class=bar style="margin:6px 0"><i style="width:${(p.xp||0)/mx*100}%;background:${p.house=='s'?'var(--ag)':'var(--au)'}"></i></div><span class=mut>${p.xp||0} puntos · ${learned(p)} dominadas · ${Object.keys(p.words||{}).length} entrenadas</span></div>`).join('')}
+<h2>Camino a ${gn}</h2><div class=bar><i style="width:${Math.min(100,learned(S)/gv*100)}%"></i></div><div class=mut>Unidad ${u+1}: ${DATA.units[u].name} · ${learned(S)} palabras dominadas de unas ${gv}</div>
+<h2>Tu tabla de sein</h2><div class=tiles>${P.map(p=>{const n=Math.min(10,S.pron[p.k]||0);return`<div class="tile ${n>9?'full':''}" style="background:linear-gradient(to top,rgba(211,166,37,.4) ${n*10}%,var(--card) ${n*10}%)">${p.de} ${p.f}<small>${p.es} · ${n}/10</small></div>`}).join('')}</div>
+<h2>Últimos 14 días</h2><div class=strip>${strip}</div><p class=mut>Plata: una sesión · Oro: las dos</p>
+<button class=link onclick="localStorage.removeItem('zs_cfg');cfg=null;setup()">Cambiar de jugador</button>`}
+
+function hdr(t){t0=Date.now();clearInterval(tm);tm=setInterval(()=>{const e=$('#tm');if(e){const s=Math.floor((Date.now()-t0)/1000);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}},1000);
+return`<div class=top style="margin-bottom:14px"><div class=row style="align-items:center"><button class="btn alt" style="flex:0 0 auto;width:auto" onclick="home()">←</button><b style="font-family:'Cinzel Decorative',serif;font-size:15px">${t}</b><span id=tm style="text-align:right">0:00</span></div></div><div class=bar style="margin:12px 0"><i id=pb style="width:0"></i></div>`}
+const prog=()=>{$('#pb').style.width=Math.min(100,i/10*100)+'%'};
+
+function s1(){Q=pad(deck().deck);i=0;app.innerHTML=hdr('Sesión 1 · Vocabulario')+'<div id=v></div>';card()}
+function card(){if(i>=Q.length)return end(1);prog();const w=M[Q[i]],p=rnd([0,1,2,3,5,6,7,8].map(k=>P[k]));
+$('#v').innerHTML=`<div class="card fc" id=fc tabindex=0 role=button onclick="flip()" onkeydown="if(event.key=='Enter')flip()"><div class=big>${w.de} ${spk(w.de)}</div><span class=mut>Toca para ver la respuesta</span></div>`;say(w.de);
+window.flip=()=>{const s=ger(p,w);$('#fc').onclick=null;$('#fc').innerHTML=`<div class=big>${w.de} ${spk(w.de)}</div><div style="font-size:24px">${w.m}${w.f?'/'+w.f.slice(-1):''}</div><div class=mut>${s} ${spk(s)}<br>${sp(p,w)}</div>`;
+$('#v').insertAdjacentHTML('beforeend',`<div class=row style="margin-top:12px"><button class="btn alt" onclick="ans(0)">Otra vez</button><button class=btn onclick="ans(1)">La sé</button></div>`);say(s)}}
+function ans(k){const id=Q[i],r=S.words[id]=S.words[id]||{b:0};if(Q.indexOf(id)==i){if(k){r.b=Math.min(4,r.b+1);S.xp+=5}else r.b=0}if(!k&&Q.length<14)Q.push(id);i++;card()}
+
+function s2(){const D=deck(),ids=sh(pad(D.deck)),ps=sh(P),dn=ids.map(d=>M[d]).filter(x=>x.t!='p'),np=ALL.filter(x=>x.t!='p');
+Q=ids.map((d,k)=>{const p=k<9?ps[k]:rnd(P);let w=M[d];if(p.k=='es'&&w.t=='p')w=dn.length?rnd(dn):rnd(np);return{p,w}});
+i=0;app.innerHTML=hdr('Sesión 2 · Oraciones')+'<div id=v></div>';sent()}
+function sent(){if(i>=Q.length)return end(2);prog();const{p,w}=Q[i];
+$('#v').innerHTML=`<div class=card><div class=big>${cap(p.de)} ___ ${w.de}.</div><div class=mut style="text-align:center">${sp(p,w)}<br>${p.de} = ${p.es}</div>
+<div class=opts>${FORMS.map(f=>`<button class=btn onclick="pick('${f}',this)">${f}</button>`).join('')}</div><p id=fb style="text-align:center;min-height:50px"></p></div>`}
+function pick(f,b){const{p,w}=Q[i];document.querySelectorAll('.opts .btn').forEach(x=>x.disabled=true);
+if(f==p.f){b.style.background='var(--g)';if(!Q[i].r){S.pron[p.k]=(S.pron[p.k]||0)+1;S.xp+=10}$('#fb').innerHTML=`<span class=good>¡Richtig! ${ger(p,w)}</span> ${spk(ger(p,w))}`}
+else{b.style.background='#5a1a1a';if(!Q[i].r)Q.push({p,w,r:1});$('#fb').innerHTML=`<span class=bad>Era «${p.f}»</span>: ${ger(p,w)} ${spk(ger(p,w))}`}
+say(ger(p,w));$('#fb').insertAdjacentHTML('afterend',`<button class=btn onclick="i++;sent()">Siguiente</button>`)}
+
+async function end(n){clearInterval(tm);const D=day();if(n==1){D.a=1;D.w=10}else{D.b=1;D.s=10}S.xp+=20;
+if(!D.cnt){D.cnt=1;S.nd++;S.streak=S.lastDay==yest()?S.streak+1:1;S.lastDay=today()}
+await save();const ph=phr();app.innerHTML=`<div class=top><h1>${D.a&&D.b?'¡Día completo!':'¡Sesión lista!'}</h1><div>+20 puntos para tu casa</div></div>
+<div class="card" style="text-align:center">🔥 ${S.streak} días seguidos<br>${S.xp} puntos · ${learned(S)} palabras dominadas</div>
+<div class=card><div class=mut>Frase romántica de hoy</div><div class=big>${ph.de} ${spk(ph.de)}</div><div class=mut style="text-align:center">${ph.es}</div></div>
+${n==1&&!D.b?'<button class="btn sun" onclick="s2()">Seguir con las oraciones</button>':''}<button class="btn alt" style="margin-top:10px" onclick="home()">Volver al inicio</button>`}
+boot();
+</script></body></html>

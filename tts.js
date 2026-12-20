@@ -1,0 +1,39 @@
+// Cloudflare Pages Function: GET /tts?t=<texto en alemán>
+// Requiere: KV binding "AUDIO", secreto "GOOGLE_TTS_KEY" y (opcional) variable "VOICE".
+export async function onRequestGet({ request, env }) {
+  const t = (new URL(request.url).searchParams.get('t') || '').trim();
+  if (!t || t.length > 120) return new Response('texto inválido', { status: 400 });
+
+  // Solo se sintetiza lo que existe en data.json: así nadie puede gastar tu cuota con textos al azar
+  const d = await (await env.ASSETS.fetch(new URL('/data.json', request.url))).json();
+  const words = new Set(d.units.flatMap(u => u.words.map(w => w.split('|')[0])));
+  const phrases = new Set(d.phrases.map(p => p.de));
+  const m = t.match(/^(Ich bin|Du bist|Er ist|Sie ist|Es ist|Wir sind|Ihr seid|Sie sind) (.+)\.$/);
+  if (!(words.has(t) || phrases.has(t) || (m && words.has(m[2])))) {
+    return new Response('no permitido', { status: 403 });
+  }
+
+  const voice = env.VOICE || 'de-DE-Neural2-F';
+  const key = 'v1:' + voice + ':' + t;
+  let audio = await env.AUDIO.get(key, 'arrayBuffer');
+
+  if (!audio) {
+    const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': env.GOOGLE_TTS_KEY },
+      body: JSON.stringify({
+        input: { text: t },
+        voice: { languageCode: 'de-DE', name: voice },
+        audioConfig: { audioEncoding: 'MP3', speakingRate: 0.9 }
+      })
+    });
+    if (!r.ok) return new Response('error de voz', { status: 502 });
+    const { audioContent } = await r.json();
+    audio = Uint8Array.from(atob(audioContent), c => c.charCodeAt(0)).buffer;
+    await env.AUDIO.put(key, audio);
+  }
+
+  return new Response(audio, {
+    headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=2592000' }
+  });
+}
