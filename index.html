@@ -46,7 +46,7 @@ details summary{cursor:pointer;color:var(--b)}
 </style></head><body><canvas id=bg></canvas><main id="app"></main><div id=toast></div><div id=win></div>
 <script>
 // Pega aquí la configuración de tu app web de Firebase (vacía = solo guarda en este dispositivo)
-const FB={apiKey:"",authDomain:"",projectId:"",appId:""};
+const FB={apiKey:"",authDomain:"german-f675d.firebaseapp.com",projectId:"german-f675d",appId:""};
 const P=[{k:'ich',de:'ich',es:'yo',v:0,g:'x',pl:0,f:'bin'},{k:'du',de:'du',es:'tú',v:1,g:'x',pl:0,f:'bist'},
 {k:'er',de:'er',es:'él',v:2,g:'m',pl:0,f:'ist'},{k:'sie',de:'sie',es:'ella',v:2,g:'f',pl:0,f:'ist'},
 {k:'es',de:'es',es:'eso',v:2,g:'m',pl:0,f:'ist'},{k:'wir',de:'wir',es:'nosotros',v:3,g:'x',pl:1,f:'sind'},
@@ -80,7 +80,7 @@ if(db)try{await fs.setDoc(fs.doc(db,'pairs',cfg.code,'players',cfg.name),S)}catc
 
 const lg={},stp=h=>{app.innerHTML=`<div class="login stp"><button class=ic id=mu onclick="tg()" aria-label="Sonido" style="align-self:flex-end">${mute?'🔇':'🔊'}</button>${h}</div>`};
 function theme(h){document.body.dataset.h=h;SP=getComputedStyle(document.body).getPropertyValue('--b').trim()||'#ffd870'}
-function setup(){view='login';$('#win').className='';document.body.removeAttribute('data-h');stp(`<div class=crest><img src="escudo.png" alt="Escudo de Hogwarts"></div><h1 class=c>Zusammen sein</h1><p class="mut c">Alemán para dos</p><button class=btn onclick="musicStart();l1()">Toca para entrar ✨</button>`)}
+function setup(){view='login';$('#win').className='';document.body.removeAttribute('data-h');stp(`<div class=crest><img src="escudo.png" alt="Escudo de Hogwarts" onerror="this.onerror=null;this.src='https://cdng.europosters.eu/pod_public/1300/245965.png';this.style.background='#f3ead6';this.style.padding='10px'"></div><h1 class=c>Zusammen sein</h1><p class="mut c">Alemán para dos</p><button class=btn onclick="musicStart();l1()">Toca para entrar ✨</button>`)}
 function l1(){stp(`<h2 class=c>¿Quién eres?</h2><div class=col><button class=btn onclick="lg.n='Ulises';l2()">Ulises</button><button class=btn onclick="lg.n='Priscila';l2()">Priscila</button></div>`)}
 function l2(){stp(`<h2 class=c>Elige tu casa</h2><div class=houses>${Object.entries(HN).map(([k,v])=>`<button class=btn onclick="lg.h='${k}';theme('${k}');l3()">${v}</button>`).join('')}</div>`)}
 function l3(){stp(`<h2 class=c>${HN[lg.h]}</h2><p class="mut c">Di la palabra clave, ${lg.n}</p><input id=kw type=password autocomplete=off aria-label="Palabra clave" onkeydown="if(event.key=='Enter')l4()"><button class=btn onclick="l4()">Entrar</button><p id=er class="bad c"></p>`);$('#kw').focus()}
@@ -111,7 +111,7 @@ function home(){view='home';ACT='';$('#win').className='';clearInterval(tm);cons
 strip=[...Array(14)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-13+k);const x=S.days[dk(d)]||{};return`<div class="sq h${(x.a?1:0)+(x.b?1:0)}" title="${dk(d)}"></div>`}).join('');
 const ss=(n,k,t,sub)=>`<button class=sess onclick="${k}()"><span class="dot ${D[n]?'ok':''}">${D[n]?'✓':({a:1,b:2,c:3})[n]}</span><span><b>${t}</b><br><span class=mut>${sub}</span></span></button>`;
 app.innerHTML=`<div class=top><button class=ic id=mu onclick="tg()" aria-label="Sonido" style="float:right">${mute?'🔇':'🔊'}</button><h1>Zusammen sein</h1><span class=chip>${HN[S.house]||''}</span><div style="font-style:italic;margin-top:6px">${DATA.motiv[dnum()%DATA.motiv.length]}</div></div>
-<div class=crest><img src="escudo.png" alt="Escudo de Hogwarts"></div>
+<div class=crest><img src="escudo.png" alt="Escudo de Hogwarts" onerror="this.onerror=null;this.src='https://cdng.europosters.eu/pod_public/1300/245965.png';this.style.background='#f3ead6';this.style.padding='10px'"></div>
 <h2>Hoy · 20 minutos</h2>${S.nd%7==6&&!D.deck?'<div class=mut>Hoy es día de repaso: sin palabras nuevas.</div>':''}
 ${ss('a','s1','Vocabulario','Hasta '+NEW+' palabras nuevas y repaso · 10 min')}${ss('b','s2','Ejercicios',EX+' ejercicios · 10 min')}${ss('c','s3','Tareas','Manda un audio a tu pareja 🎙️')}
 <div class=card><div class=mut>Frase romántica de hoy · díselo en voz alta 💌</div><div class=big>${ph.de} ${spk(ph.de)} ${spk(ph.de,1)}</div><div class=pron>🗣️ ${ph.p}</div><div class="mut c">${ph.es}</div></div>
