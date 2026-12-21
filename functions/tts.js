@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: GET /tts?t=<texto en alemán>
 // Requiere: KV binding "AUDIO", secreto "GOOGLE_TTS_KEY" y (opcional) variable "VOICE".
 export async function onRequestGet({ request, env }) {
-  const t = (new URL(request.url).searchParams.get('t') || '').trim();
+  const q = new URL(request.url).searchParams, t = (q.get('t') || '').trim(), slow = q.get('r') == 'slow';
   if (!t || t.length > 120) return new Response('texto inválido', { status: 400 });
 
   // Solo se sintetiza lo que existe en data.json: así nadie puede gastar tu cuota con textos al azar
@@ -14,7 +14,7 @@ export async function onRequestGet({ request, env }) {
   }
 
   const voice = env.VOICE || 'de-DE-Neural2-F';
-  const key = 'v1:' + voice + ':' + t;
+  const key = 'v1:' + voice + (slow ? ':slow:' : ':') + t;
   let audio = await env.AUDIO.get(key, 'arrayBuffer');
 
   if (!audio) {
@@ -30,7 +30,7 @@ export async function onRequestGet({ request, env }) {
       body: JSON.stringify({
         input: { text: t },
         voice: { languageCode: 'de-DE', name: voice },
-        audioConfig: { audioEncoding: 'MP3', speakingRate: 0.9 }
+        audioConfig: { audioEncoding: 'MP3', speakingRate: slow ? 0.65 : 0.9 }
       })
     });
     if (!r.ok) return new Response('error de voz', { status: 502 });

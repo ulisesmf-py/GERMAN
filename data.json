@@ -69,123 +69,111 @@
  ],
  "phrases": [
   {
+   "de": "Ich liebe dich.",
+   "es": "Te amo.",
+   "p": "ij LI-be dij",
+   "l": 1
+  },
+  {
    "de": "Du bist schön.",
    "es": "Eres hermoso/a.",
+   "p": "du bist shön",
+   "l": 1
+  },
+  {
+   "de": "Ich bin glücklich.",
+   "es": "Soy feliz.",
+   "p": "ij bin GLÜK-lij",
    "l": 1
   },
   {
    "de": "Du bist nett.",
    "es": "Eres simpático/a.",
+   "p": "du bist net",
    "l": 1
   },
   {
-   "de": "Du bist klug und lustig.",
-   "es": "Eres inteligente y divertido/a.",
+   "de": "Ich bin bei dir.",
+   "es": "Estoy contigo.",
+   "p": "ij bin bai dir",
    "l": 1
   },
   {
-   "de": "Du bist mutig.",
-   "es": "Eres valiente.",
+   "de": "Wir sind zusammen.",
+   "es": "Estamos juntos.",
+   "p": "vir zind tsu-ZA-men",
    "l": 1
   },
   {
-   "de": "Ich bin glücklich mit dir.",
-   "es": "Soy feliz contigo.",
-   "l": 1
+   "de": "Ich vermisse dich.",
+   "es": "Te extraño.",
+   "p": "ij fer-MI-se dij",
+   "l": 2
+  },
+  {
+   "de": "Du bist mein Glück.",
+   "es": "Eres mi felicidad.",
+   "p": "du bist main glük",
+   "l": 2
   },
   {
    "de": "Ich bin gern bei dir.",
    "es": "Me gusta estar contigo.",
+   "p": "ij bin gern bai dir",
    "l": 2
   },
   {
-   "de": "Du bist hier und ich bin glücklich.",
-   "es": "Estás aquí y soy feliz.",
+   "de": "Gute Nacht, mein Schatz.",
+   "es": "Buenas noches, mi tesoro.",
+   "p": "GU-te najt, main shats",
    "l": 2
   },
   {
-   "de": "Wir sind zusammen im Kino.",
-   "es": "Estamos juntos en el cine.",
+   "de": "Wir sind ein Team.",
+   "es": "Somos un equipo.",
+   "p": "vir zind ain tiim",
    "l": 2
   },
   {
-   "de": "Ich bin immer für dich da.",
-   "es": "Siempre estoy para ti.",
+   "de": "Ich bin glücklich mit dir.",
+   "es": "Soy feliz contigo.",
+   "p": "ij bin GLÜK-lij mit dir",
    "l": 2
   },
   {
    "de": "Ich bin verliebt.",
    "es": "Estoy enamorado/a.",
-   "l": 3
-  },
-  {
-   "de": "Ich bin stolz auf dich.",
-   "es": "Estoy orgulloso/a de ti.",
+   "p": "ij bin fer-LIPT",
    "l": 3
   },
   {
    "de": "Du bist süß.",
    "es": "Eres lindo/a.",
+   "p": "du bist süs",
    "l": 3
   },
   {
-   "de": "Du bist ehrlich und lieb.",
-   "es": "Eres honesto/a y cariñoso/a.",
+   "de": "Ich bin stolz auf dich.",
+   "es": "Estoy orgulloso/a de ti.",
+   "p": "ij bin shtolts auf dij",
    "l": 3
   },
   {
-   "de": "Wir sind verliebt und glücklich.",
-   "es": "Estamos enamorados y felices.",
+   "de": "Du bist mein Zuhause.",
+   "es": "Eres mi hogar.",
+   "p": "du bist main TSU-jau-ze",
    "l": 3
   },
   {
-   "de": "Wir sind ein gutes Team.",
-   "es": "Somos un buen equipo.",
+   "de": "Du bist romantisch.",
+   "es": "Eres romántico/a.",
+   "p": "du bist ro-MAN-tish",
    "l": 3
   },
   {
-   "de": "Du bist stark und mutig.",
-   "es": "Eres fuerte y valiente.",
-   "l": 1
-  },
-  {
-   "de": "Du bist schön und klug.",
-   "es": "Eres hermoso/a e inteligente.",
-   "l": 1
-  },
-  {
-   "de": "Wir sind glücklich.",
-   "es": "Somos felices.",
-   "l": 1
-  },
-  {
-   "de": "Ich bin bereit für dich.",
-   "es": "Estoy listo/a para ti.",
-   "l": 1
-  },
-  {
-   "de": "Du bist hier, ich bin zu Hause.",
-   "es": "Tú estás aquí, yo estoy en casa.",
-   "l": 2
-  },
-  {
-   "de": "Wir sind am Strand und glücklich.",
-   "es": "Estamos en la playa y felices.",
-   "l": 2
-  },
-  {
-   "de": "Wir sind zu Hause und ruhig.",
-   "es": "Estamos en casa y tranquilos.",
-   "l": 2
-  },
-  {
-   "de": "Ich bin verliebt in dich.",
-   "es": "Estoy enamorado/a de ti.",
-   "l": 3
-  },
-  {
-   "de": "Du bist romantisch und lieb.",
-   "es": "Eres romántico/a y cariñoso/a.",
+   "de": "Ich liebe dich sehr.",
+   "es": "Te amo mucho.",
+   "p": "ij LI-be dij ser",
    "l": 3
   }
  ],
