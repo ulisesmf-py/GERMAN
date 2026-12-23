@@ -192,11 +192,11 @@
   "Avanzar despacio también es avanzar: hoy toca dominar lo de ayer."
  ],
  "images": {
-  "müde": "",
-  "glücklich": "",
-  "krank": "",
-  "fertig": "",
-  "traurig": "",
+  "müde": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyC0y3vIohmyWoyVDmuTkEsTtML2xPv08afb1169yS8F4a22NqdlKW8dov&s=10",
+  "glücklich": "https://as1.ftcdn.net/jpg/01/95/45/24/1000_F_195452406_eyiALauc6T65njAafJ3MDbw347IrRjov.jpg",
+  "krank": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9D2HVX2sn2NR7MUarWmikwElQkD6N8lqv_TX2BtzPWbCEd2SBybVF5MFQ&s=10",
+  "fertig": "https://pixabay.com/es/images/download/sonamabcd-bride-4797907_1920.jpg",
+  "traurig": "https://pixabay.com/es/images/download/anemone123-woman-2048905_1920.jpg",
   "wütend": "",
   "nervös": "",
   "ruhig": "",
