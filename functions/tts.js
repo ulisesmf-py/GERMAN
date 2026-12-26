@@ -24,15 +24,14 @@ export async function onRequestGet({ request, env }) {
     if (used + t.length > parseInt(env.MAX_CHARS || '900000', 10)) {
       return new Response('límite mensual', { status: 429 });
     }
-    const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
+    const call = rate => fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': env.GOOGLE_TTS_KEY },
-      body: JSON.stringify({
-        input: { text: t },
-        voice: { languageCode: 'de-DE', name: voice },
-        audioConfig: { audioEncoding: 'MP3', speakingRate: slow ? 0.65 : 0.9 }
-      })
+      body: JSON.stringify({ input: { text: t }, voice: { languageCode: 'de-DE', name: voice },
+        audioConfig: rate ? { audioEncoding: 'MP3', speakingRate: rate } : { audioEncoding: 'MP3' } })
     });
+    let r = await call(slow ? 0.65 : 0.9);
+    if (!r.ok) r = await call(0); // algunas voces no aceptan velocidad: reintenta sin ella
     if (!r.ok) return new Response('error de voz', { status: 502 });
     const { audioContent } = await r.json();
     audio = Uint8Array.from(atob(audioContent), c => c.charCodeAt(0)).buffer;
