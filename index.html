@@ -106,7 +106,7 @@ gen={m,iv:setInterval(()=>{const t=AC.currentTime+.05,c=CH[(n>>3)%4];pn(c[[0,1,2
 function musicStop(){if(mus){const a=mus;mus=null;const v=setInterval(()=>{a.volume=Math.max(0,a.volume-.1);if(a.volume<=0){a.pause();clearInterval(v)}},150)}
 if(gen){const g=gen;gen=null;g.m.gain.setValueAtTime(g.m.gain.value,AC.currentTime);g.m.gain.linearRampToValueAtTime(0,AC.currentTime+1.5);setTimeout(()=>clearInterval(g.iv),1600)}}
 
-const day=()=>{const t=today();return S.days[t]=S.days[t]||{w:0,s:0,a:0,b:0}};
+const day=()=>{const t=today(),D=S.days[t]=S.days[t]||{};D.sc=D.sc||[0,0,0,0,0,0];return D},nsc=d=>((d&&d.sc)||[]).filter(x=>x).length;
 const lvl=()=>(ALL[Math.max(0,S.ptr-1)]||ALL[0]).u+1;
 const learned=o=>Object.values(o.words||{}).filter(x=>x.b>=3).length;
 const pad=(a,n=10)=>{const r=[];for(let k=0;r.length<n&&a.length;k++)r.push(a[k%a.length]);return r};
@@ -118,23 +118,22 @@ D.deck=[...nw,...rv].slice(0,NEW)}return D}
 
 const CREST=`<img src="escudo.png" alt="Escudo de Hogwarts" onerror="this.onerror=null;this.src='https://cdng.europosters.eu/pod_public/1300/245965.png';this.style.background='#f3ead6';this.style.padding='10px'">`;
 function tb(k){tab=k;home()}
-function home(){view='home';ACT='';$('#win').className='';clearInterval(tm);const D=day(),f=cfg.name=='Priscila',u=lvl()-1,[gn,gv]=learned(S)<500?['A1',500]:['A2',1200],ph=phr(),
-strip=[...Array(14)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-13+k);const x=S.days[dk(d)]||{};return`<div class="sq h${(x.a?1:0)+(x.b?1:0)}" title="${dk(d)}"></div>`}).join('');
-const ss=(n,k,t,sub)=>`<button class=sess onclick="${k}()"><span class="dot ${D[n]?'ok':''}">${D[n]?'✓':({a:1,b:2,c:3})[n]}</span><span><b>${t}</b><br><span class=mut>${sub}</span></span></button>`;
+function home(){view='home';ACT='';$('#win').className='';clearInterval(tm);const D=deck(),f=cfg.name=='Priscila',u=lvl()-1,[gn,gv]=learned(S)<500?['A1',500]:['A2',1200],nd=D.deck.slice(0,NEW),n=nsc(D),
+strip=[...Array(14)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-13+k);const x=S.days[dk(d)]||{},c=nsc(x);return`<div class="sq h${c>=6?2:c>0?1:0}" title="${dk(d)}"></div>`}).join('');
+const sr=(k,t,sub)=>`<button class=sess onclick="sec(${k})"><span class="dot ${D.sc[k]?'ok':''}">${D.sc[k]?'✓':k==5?'💞':k+1}</span><span><b>${t}</b><br><span class=mut>${sub}</span></span></button>`;
 const T={hoy:`<div class=crest>${CREST}</div><div class="mut c" style="font-style:italic">${DATA.motiv[dnum()%DATA.motiv.length]}</div>
-<h2>Lección de hoy · 20 min</h2>${S.nd%7==6&&!D.deck?'<div class=mut>Hoy es día de repaso: repites palabras anteriores.</div>':''}${D.deck?`<div class=chips>${D.deck.slice(0,NEW).map(d=>`<span class=chip>${d}</span>`).join('')}</div>`:''}
-${ss('a','s1','Vocabulario',NEW+' palabras, frase del día y tablas · 10 min')}${ss('b','s2','Ejercicios',NEW*6+' ejercicios · 10 min')}${ss('c','s3','Tareas','Manda un audio a tu pareja 🎙️')}
-<div class=card><div class=mut>Frase romántica de hoy · díselo en voz alta 💌</div><div class=big>${ph.de} ${spk(ph.de)}${spk(ph.de,1)}</div><div class=pron>🗣️ ${ph.p}</div><div class="mut c">${ph.es}</div></div>`,
+<h2>Lección de hoy · 6 secciones</h2><div class=bar><i style="width:${n/6*100}%"></i></div><div class=mut style="margin:4px 0 8px">${n} de 6 completadas · unos 20 min</div>${S.nd%7==6&&!D.cnt?'<div class=mut>Hoy es día de repaso: repites palabras anteriores.</div>':''}
+${nd.map((d,k)=>sr(k,M[d].de,esp(M[d])+' · carta, tabla y 6 ejercicios')).join('')}${sr(5,'Frase de pareja','Frase del día, ejercicios y tarea de pareja')}`,
 av:`<h2>Tu avance</h2><div class=stats><div class="card stat"><b>${S.streak}</b>días seguidos</div><div class="card stat"><b>${S.xp}</b>puntos</div><div class="card stat"><b>${learned(S)}</b>palabras dominadas</div><div class="card stat"><b>${Object.keys(S.words).length}</b>palabras entrenadas</div></div>
 <h2>Camino a ${gn}</h2><div class=bar><i style="width:${Math.min(100,learned(S)/gv*100)}%"></i></div><div class=mut>Unidad ${u+1}: ${DATA.units[u].name} · ${learned(S)} de unas ${gv} palabras</div>
 <h2>Tabla de sein</h2><div class=tiles>${P.map(p=>{const n=Math.min(10,S.pron[p.k]||0);return`<div class="tile ${n>9?'full':''}" style="background:linear-gradient(to top,color-mix(in srgb,var(--b) 35%,transparent) ${n*10}%,transparent ${n*10}%)">${p.de} ${p.f}<small>${p.es} · ${n}/10</small></div>`}).join('')}</div>
-<h2>Últimos 14 días</h2><div class=strip>${strip}</div><p class=mut>Plata: una parte · Dorado: dos o más</p>`,
+<h2>Últimos 14 días</h2><div class=strip>${strip}</div><p class=mut>Plata: algunas secciones · Dorado: lección completa</p>`,
 jt:`<h2>Juntos · en vivo</h2><div id=pres></div><button class=link onclick="localStorage.removeItem('zs_cfg2');cfg=null;setup()">Cerrar sesión</button>`};
 app.innerHTML=`<div class=top><button class=ic id=mu onclick="tg()" aria-label="Sonido" style="position:absolute;right:12px;top:12px">${mute?'🔇':'🔊'}</button><h1>${f?'Bienvenida':'Bienvenido'} a tu casa</h1><div class=hname>${esc(cfg.name)}</div><span class=chip>Casa ${HN[S.house]||''}</span></div>
 <div class=stp>${T[tab]}</div><nav class=nav>${[['hoy','🏰','Hoy'],['av','📈','Avance'],['jt','💞','Juntos']].map(([k,ic,t])=>`<button class="${tab==k?'on':''}" onclick="tb('${k}')"><span>${ic}</span>${t}</button>`).join('')}</nav>`;pres()}
 
-function win(t,st){view='x';t0=Date.now();clearInterval(tm);tm=setInterval(()=>{const e=$('#tm');if(e){const q=Math.floor((Date.now()-t0)/1000);e.textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0')}},1000);
-const o=$('#win');o.className='on';o.innerHTML=`<div class=wnd><div class=wbar><i></i><i></i><i></i><b>${t}</b><span id=tm class=mut>0:00</span><button class=ic onclick="home()" aria-label="Cerrar">✕</button></div><div class=steps>${['Vocabulario','Ejercicios','Tareas'].map((x,k)=>`<span class="${k==st?'on':k<st?'ok':''}">${k+1} · ${x}</span>`).join('')}</div><div class=bar style="margin:8px 0"><i id=pb style="width:0"></i></div><div id=sub class="mut c" style="min-height:24px"></div><div id=v class=stp></div></div>`}
+function win(t,k){view='x';t0=Date.now();clearInterval(tm);tm=setInterval(()=>{const e=$('#tm');if(e){const q=Math.floor((Date.now()-t0)/1000);e.textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0')}},1000);
+const sc=day().sc,o=$('#win');o.className='on';o.innerHTML=`<div class=wnd><div class=wbar><i></i><i></i><i></i><b>${t}</b><span id=tm class=mut>0:00</span><button class=ic onclick="home()" aria-label="Cerrar">✕</button></div><div class=steps>${[0,1,2,3,4,5].map(j=>`<span class="${j==k?'on':sc[j]?'ok':''}">${j==5?'💞':j+1}</span>`).join('')}</div><div class=bar style="margin:8px 0"><i id=pb style="width:0"></i></div><div id=sub class="mut c" style="min-height:24px"></div><div id=v class=stp></div></div>`}
 const sw=h=>{const v=$('#v');v.className='';void v.offsetWidth;v.className='stp';v.innerHTML=h};
 const prog=()=>{$('#pb').style.width=Math.min(100,i/Q.length*100)+'%'};
 const esp=w=>w.m+(w.f?'/'+w.f.slice(-1):''),imgOf=w=>DATA.images&&DATA.images[w.de],
@@ -142,35 +141,48 @@ pic=(w,c)=>imgOf(w)?`<img class="${c||'wi'}" src="${esc(imgOf(w))}" alt="" loadi
 PP={ich:'ij',du:'du',er:'er',sie:'si',es:'es',wir:'vir',ihr:'ir',sie2:'si',Sie:'si'},PV={bin:'bin',bist:'bist',ist:'ist',sind:'zint',seid:'zait'},
 wp=w=>(DATA.pron&&DATA.pron[w.de])||w.de,okp=w=>P.filter(p=>!(p.k=='es'&&w.t=='p'));
 // ---- Ventana 1: cartas -> frase -> tablas ----
-function s1(){const D=deck();win('Ventana 1 · Vocabulario',0);ACT='vocabulario';beat();Q=D.deck.slice(0,NEW);i=0;card()}
-function card(){if(i>=Q.length)return phraseStep();prog();const w=M[Q[i]],p=rnd(okp(w).filter(x=>x.k!='es'&&x.k!='sie2'));S.words[w.de]=S.words[w.de]||{b:0};
-$('#sub').textContent='Carta '+(i+1)+' de '+Q.length;
+let CW,SK=0;
+// ---- Secciones 1-5: una palabra = carta -> tabla -> 6 ejercicios ----
+function sec(k){if(k==5)return couple();const D=deck(),w=M[D.deck[k]];if(!w)return home();SK=k;CW=w;win(`Sección ${k+1} · ${w.de}`,k);ACT='sección '+(k+1);beat();S.words[w.de]=S.words[w.de]||{b:0};ER[w.de]=0;card1()}
+function card1(){const w=CW,p=rnd(okp(w).filter(x=>x.k!='es'&&x.k!='sie2'));$('#pb').style.width='8%';$('#sub').textContent='Paso 1 de 3 · La carta';
 sw(`<div class="card fc" id=fc tabindex=0 role=button onclick="flip()" onkeydown="if(event.key=='Enter')flip()">${pic(w)}<div class=big>${w.de}</div><div>${spk(w.de)}${spk(w.de,1)}</div><span class=mut>Toca la carta para ver el significado</span></div>`);say(w.de);
 window.flip=()=>{const s=ger(p,w);$('#fc').onclick=null;$('#fc').innerHTML=`${pic(w)}<div class=big>${w.de}</div><div>${spk(w.de)}${spk(w.de,1)}</div><div class=pron>🗣️ ${wp(w)}</div><div style="font-size:24px">${esp(w)}</div><span class=chip>${w.t=='s'?'se dice con ser':'se dice con estar'}</span><div class=mut>${s} ${spk(s)}<br>${sp(p,w)}</div>`;
-$('#v').insertAdjacentHTML('beforeend',`<button class=btn style="margin-top:12px" onclick="i++;card()">Siguiente</button>`);say(s)}}
-function phraseStep(){if(!Q.length)return end(1);const ph=phr();$('#pb').style.width='100%';$('#sub').textContent='Frase romántica del día';
-sw(`<div class=card><div class="mut c">Díselo a tu pareja 💌</div><div class=big>${ph.de}</div><div class=c>${spk(ph.de)}${spk(ph.de,1)}</div><div class=pron>🗣️ ${ph.p}</div><div class="mut c">${ph.es}</div><p class="mut c">Repítela 3 veces en voz alta: primero lento 🐢 y luego normal.</p></div><button class=btn onclick="tables(0)">Ver tablas de conjugación</button>`);say(ph.de)}
-function tables(k){const ws=Q.map(d=>M[d]),w=ws[k];$('#sub').textContent='Resumen · cómo se conjuga';
-sw(`<div class=chips>${ws.map((x,j)=>`<button class="chipb ${j==k?'on':''}" onclick="tables(${j})">${x.de}</button>`).join('')}</div>
-<div class=card style="padding:10px"><div class=big style="margin:4px">${w.de}</div><div class=pron>🗣️ ${wp(w)} · ${esp(w)}</div>
+$('#v').insertAdjacentHTML('beforeend',`<button class=btn style="margin-top:12px" onclick="tab1()">Ver tabla de conjugación</button>`);say(s)}}
+function tab1(){const w=CW;$('#pb').style.width='35%';$('#sub').textContent='Paso 2 de 3 · Cómo se conjuga';
+sw(`<div class=card style="padding:10px"><div class=big style="margin:4px">${w.de}</div><div class=pron>🗣️ ${wp(w)} · ${esp(w)}</div>
 <table class=tb><tr><th>Alemán</th><th>Se dice</th><th>Significa</th></tr>${okp(w).map(p=>{const s=ger(p,w);return`<tr><td>${p.de} ${p.f} <b>${w.de}</b> ${spk(s)}</td><td class=pron2>${PP[p.k]} ${PV[p.f]} ${wp(w)}</td><td>${sp(p,w)}</td></tr>`}).join('')}</table></div>
-${k<ws.length-1?`<button class=btn onclick="tables(${k+1})">Siguiente palabra</button>`:`<button class="btn sun" onclick="end(1)">Terminar vocabulario</button>`}`)}
-// ---- Ventana 2: 6 ejercicios por palabra ----
-function s2(){const D=deck(),ws=D.deck.slice(0,NEW).map(d=>M[d]),wi=ALL.filter(x=>imgOf(x));win('Ventana 2 · Ejercicios',1);ACT='ejercicios';beat();ER={};Q=[];
-ws.forEach(w=>{const o3=()=>sh([w,...sh(ALL.filter(y=>y!=w&&y.t==w.t)).slice(0,2)]),ps=sh(okp(w)),a=ps[0],b=ps.find(x=>x.f!=a.f),rest=ps.filter(x=>x!=a&&x!=b),c=rest[0],q=rest[1],oi=sh(wi.filter(y=>y!=w)).slice(0,2);
+<button class="btn sun" onclick="exs()">Empezar los 6 ejercicios</button>`)}
+function exs(){const w=CW,wi=ALL.filter(x=>imgOf(x)),o3=()=>sh([w,...sh(ALL.filter(y=>y!=w&&y.t==w.t)).slice(0,2)]),ps=sh(okp(w)),a=ps[0],b=ps.find(x=>x.f!=a.f),rest=ps.filter(x=>x!=a&&x!=b),c=rest[0],q=rest[1],oi=sh(wi.filter(y=>y!=w)).slice(0,2);Q=[];
 Q.push(imgOf(w)&&oi.length>1?{d:w.de,k:'img',h:`Toca la imagen de «${w.de}»`,au:w.de,oi:sh([w,...oi]),a:w.de}:{d:w.de,k:'mc',h:`Relaciona «${w.de}» con su significado`,au:w.de,o:o3().map(esp),a:esp(w)});
 Q.push({d:w.de,k:'mc',h:`¿Cómo se dice «${esp(w)}»?`,pic:pic(w),o:o3().map(y=>y.de),a:w.de,say:w.de});
 [a,b].forEach(p=>Q.push({d:w.de,k:'fill',h:`${cap(p.de)} ___ ${w.de}.`,s:sp(p,w),pn:`${p.de} = ${p.es}`,o:FORMS,a:p.f,say:ger(p,w),p:p.k}));
 const tk=[cap(c.de),c.f,...w.de.split(' ')];let pool=sh(tk);while(pool.join()==tk.join())pool=sh(tk);
 Q.push({d:w.de,k:'ord',h:'Ordena la oración',s:sp(c,w),tk,pool,sel:[],say:ger(c,w)});
 const sn=x=>ger(x,w),ds=sh(okp(w).filter(x=>x.f!=q.f)).slice(0,2);
-Q.push({d:w.de,k:'aud',h:'🎧 Escucha y elige lo que oyes',au:sn(q),o:sh([q,...ds]).map(sn),a:sn(q),say:sn(q)})});i=0;sent()}
-function sent(){if(i>=Q.length)return end(2);prog();const e=Q[i],wi=day().deck.indexOf(e.d);$('#sub').textContent=`Palabra ${wi+1} de ${NEW} · ${e.d}${e.r?' · repaso':''}`;
+Q.push({d:w.de,k:'aud',h:'🎧 Escucha y elige lo que oyes',au:sn(q),o:sh([q,...ds]).map(sn),a:sn(q),say:sn(q)});i=0;sent()}
+// ---- Sección 6: frase de pareja -> ejercicios de la frase -> tarea de pareja ----
+function couple(){SK=5;const ph=phr();win('Sección 6 · Frase de pareja',5);ACT='frase de pareja';beat();$('#pb').style.width='8%';$('#sub').textContent='Paso 1 de 3 · Tu frase de hoy';
+sw(`<div class=card><div class="mut c">Díselo a tu pareja 💌</div><div class=big>${ph.de}</div><div class=c>${spk(ph.de)}${spk(ph.de,1)}</div><div class=pron>🗣️ ${ph.p}</div><div class="mut c">${ph.es}</div><p class="mut c">Repítela 3 veces: primero lento 🐢 y luego normal.</p></div><button class=btn onclick="cex()">Practicar la frase</button>`);say(ph.de)}
+function cex(){const ph=phr(),ot=sh(DATA.phrases.filter(x=>x.de!=ph.de&&x.l<=lvl())).slice(0,2),tk=ph.de.replace(/[.,]/g,'').split(' ');let pool=sh(tk);while(pool.join()==tk.join())pool=sh(tk);
+Q=[{d:'*',k:'aud',h:'🎧 Escucha y elige la frase',au:ph.de,o:sh([ph,...ot]).map(x=>x.de),a:ph.de,say:ph.de},{d:'*',k:'mc',h:`¿Qué significa «${ph.de}»?`,o:sh([ph,...ot]).map(x=>x.es),a:ph.es,say:ph.de},{d:'*',k:'ord',h:'Ordena la frase',s:ph.es,tk,pool,sel:[],say:ph.de}];i=0;sent()}
+function tasks(){const D=day(),ph=phr(),w=M[D.deck[0]]||ALL[0],ex=ger(P[0],w);$('#pb').style.width='100%';$('#sub').textContent='Paso 3 de 3 · Ejercicio de pareja';
+sw(`<div class=card><b>🎙️ Tarea 1 · Tu frase romántica</b><div class=big>${ph.de} ${spk(ph.de)}${spk(ph.de,1)}</div><div class=pron>🗣️ ${ph.p}</div><div class="mut c">${ph.es}</div><p>Grábate diciéndola y mándala por WhatsApp a tu pareja.</p><label><input type=checkbox ${D.t1?'checked':''} onchange="chk('t1',this)">Ya la envié</label></div>
+<div class=card><b>🎙️ Tarea 2 · Lo que aprendí hoy</b><p>Elige una palabra de hoy y dila en una oración con sein. Ejemplo: <b>${ex}</b> ${spk(ex)}</p><label><input type=checkbox ${D.t2?'checked':''} onchange="chk('t2',this)">Ya lo envié</label></div>
+<a class="btn alt" href="https://wa.me/" target=_blank rel=noopener>Abrir WhatsApp</a>
+<details class=card><summary>Guía rápida de pronunciación</summary><p class=mut>ich = «ij» suave · Nacht = «najt» fuerte<br>sch = «sh» · st/sp al inicio = «sht/shp»<br>z = «ts» · w = «v» · v = «f» · ß = «s»<br>ü = «i» con labios de «u» · ö = «e» con labios de «o»<br>ei = «ai» · ie = «i» larga · eu = «oi»<br>r al final casi no suena: dir ≈ «dia»</p></details>
+<button class="btn sun" style="margin-top:10px" onclick="secEnd(5)">Terminar sección</button>`)}
+function chk(k,e){const D=day();D[k]=e.checked;save()}
+function sent(){if(i>=Q.length)return SK==5?tasks():secEnd(SK);prog();const e=Q[i];$('#sub').textContent=(SK==5?'Paso 2 de 3 · Practica la frase':`Paso 3 de 3 · Ejercicio ${Math.min(i+1,6)} de 6`)+(e.r?' · repaso':'');
 const o=e.k=='img'?`<div class=imgs>${e.oi.map(w=>`<button data-v="${esc(w.de)}" onclick="pick(this)">${pic(w,'oi')||`<span class=big>${esc(w.de)}</span>`}</button>`).join('')}</div>`:
 e.k=='ord'?`<div id=ans class=ans></div><div id=pool class=pool></div><button class=btn id=chk onclick="ordC()" disabled>Comprobar</button>`:
 `<div class="opts ${e.o.length>3?'':'three'}">${e.o.map(x=>`<button class=btn data-v="${esc(x)}" onclick="pick(this)">${esc(x)}</button>`).join('')}</div>`;
 sw(`<div class=card><div class=big>${e.h}</div>${e.pic||''}${e.s?`<div class="mut c">${e.s}</div>`:''}${e.pn?`<div class="mut c">${e.pn}</div>`:''}${e.au?`<div class=c>${spk(e.au)}${spk(e.au,1)}</div>`:''}${o}<p id=fb class=c style="min-height:50px"></p></div>`);
 if(e.au)say(e.au);if(e.k=='ord')ordR()}
+async function secEnd(k){clearInterval(tm);sfx('win');const D=day();D.sc[k]=1;S.xp+=20;
+if(k<5){const d=D.deck[k],r=S.words[d]=S.words[d]||{b:0},x=ER[d]||0;if(!x)r.b=Math.min(4,r.b+1);else if(x>2)r.b=0}
+if(!D.cnt){D.cnt=1;S.nd++;S.streak=S.lastDay==yest()?S.streak+1:1;S.lastDay=today()}ACT='';await save();beat();
+const n=nsc(D),nx=k<5&&D.deck[k+1]?`<button class="btn sun" onclick="sec(${k+1})">Seguir: sección ${k+2}</button>`:k<5?`<button class="btn sun" onclick="sec(5)">Ir a la frase de pareja</button>`:'';
+sw(`<div class=big>${n>=6?'¡Lección completa! 🎉':`¡Sección ${k+1} lista! ✨`}</div><div class="card c">${n} de 6 secciones hoy<br>🔥 ${S.streak} días seguidos · ${S.xp} puntos<br>${learned(S)} palabras dominadas</div>${nx}<button class="btn alt" style="margin-top:10px" onclick="home()">Volver al inicio</button>`)}
 function ordR(){const e=Q[i];$('#ans').innerHTML=e.sel.map(k=>`<button class="btn alt tk" onclick="ordT(${k},0)">${esc(e.pool[k])}</button>`).join('')||'<span class=mut>Toca las palabras en orden</span>';
 $('#pool').innerHTML=e.pool.map((t,k)=>e.sel.includes(k)?'':`<button class="btn tk" onclick="ordT(${k},1)">${esc(t)}</button>`).join('');$('#chk').disabled=e.sel.length<e.pool.length}
 function ordT(k,add){const e=Q[i];if(add)e.sel.push(k);else e.sel=e.sel.filter(x=>x!=k);ordR()}
@@ -180,17 +192,6 @@ function fin(ok,e,b){document.querySelectorAll('#v [data-v],#chk,.tk').forEach(x
 const t=e.say||e.a;if(ok){sfx('ok');if(!e.r){S.xp+=10;if(e.p)S.pron[e.p]=(S.pron[e.p]||0)+1}}else{sfx('no');if(!e.r){ER[e.d]=(ER[e.d]||0)+1;Q.push({...e,r:1,sel:[]})}}
 $('#fb').innerHTML=ok?`<span class=good>¡Richtig! ${esc(t)}</span> ${spk(t)}`:`<span class=bad>Era «${esc(e.k=='ord'?e.tk.join(' '):e.a)}»</span> ${spk(t)}`;
 say(t);$('#fb').insertAdjacentHTML('afterend',`<button class=btn onclick="i++;sent()">Siguiente</button>`)}
-function s3(){const D=day(),ph=phr(),w=M[(D.deck||[])[0]]||ALL[0],ex=ger(P[0],w);win('Ventana 3 · Tareas',2);ACT='tareas';beat();
-sw(`<div class=card><b>🎙️ Tarea 1 · Tu frase romántica</b><div class=big>${ph.de} ${spk(ph.de)}${spk(ph.de,1)}</div><div class=pron>🗣️ ${ph.p}</div><div class="mut c">${ph.es}</div><p>Escúchala, grábate diciéndola y mándala por WhatsApp a tu pareja.</p><label><input type=checkbox ${D.t1?'checked':''} onchange="chk('t1',this)">Ya la envié</label></div>
-<div class=card><b>🎙️ Tarea 2 · Lo que aprendí hoy</b><p>Elige una palabra de hoy y dila en una oración con sein. Ejemplo: <b>${ex}</b> ${spk(ex)}</p><label><input type=checkbox ${D.t2?'checked':''} onchange="chk('t2',this)">Ya lo envié</label></div>
-<a class="btn alt" href="https://wa.me/" target=_blank rel=noopener>Abrir WhatsApp</a>
-<details class=card><summary>Guía rápida de pronunciación</summary><p class=mut>ich = «ij» suave · Nacht = «najt» fuerte<br>sch = «sh» · st/sp al inicio = «sht/shp»<br>z = «ts» · w = «v» · v = «f» · ß = «s»<br>ü = «i» con labios de «u» · ö = «e» con labios de «o»<br>ei = «ai» · ie = «i» larga · eu = «oi»<br>r al final casi no suena: dir ≈ «dia»</p></details>
-<button class="btn sun" style="margin-top:10px" onclick="end(3)">Terminar tareas</button>`)}
-function chk(k,e){const D=day();D[k]=e.checked;save()}
-async function end(n){clearInterval(tm);sfx('win');const D=day();if(n==1){D.a=1;D.w=NEW}if(n==2){D.b=1;D.s=NEW*6;D.deck.slice(0,NEW).forEach(d=>{const r=S.words[d]=S.words[d]||{b:0},x=ER[d]||0;if(!x)r.b=Math.min(4,r.b+1);else if(x>2)r.b=0})}if(n==3)D.c=1;S.xp+=n==3?10:20;
-if(!D.cnt&&n<3){D.cnt=1;S.nd++;S.streak=S.lastDay==yest()?S.streak+1:1;S.lastDay=today()}ACT='';await save();beat();
-const nx=n==1?'<button class="btn sun" onclick="s2()">Seguir: ejercicios</button>':n==2?'<button class="btn sun" onclick="s3()">Seguir: tareas</button>':'';
-sw(`<div class=big>${['','¡Vocabulario listo!','¡Ejercicios listos!','¡Tareas listas!'][n]} ✨</div><div class="card c">🔥 ${S.streak} días seguidos<br>${S.xp} puntos · ${learned(S)} palabras dominadas</div>${nx}<button class="btn alt" style="margin-top:10px" onclick="home()">Volver al inicio</button>`)}
 // ===== Sonidos mágicos (sintetizados, sin archivos) =====
 let AC,mute=localStorage.getItem('zs_mute')=='1';
 function tone(f,t,d,ty,v){const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}
@@ -202,11 +203,11 @@ function toast(m){const e=$('#toast');e.textContent=m;e.className='show';sfx('ok
 // ===== Presencia y progreso en vivo de la pareja =====
 function beat(){if(!db||document.visibilityState!='visible')return;fs.setDoc(fs.doc(db,'pairs',cfg.code,'players',cfg.name),{seen:Date.now(),act:ACT},{merge:true}).catch(()=>{})}
 document.addEventListener('visibilitychange',beat);
-function watch(a,q){a.forEach(p=>{const t=(p.days||{})[today()]||{},o=prev[p.name]||{};if(!q&&t.a&&!o.a)toast('✨ '+p.name+' terminó el vocabulario de hoy');if(!q&&t.b&&!o.b)toast('✨ '+p.name+' terminó los ejercicios de hoy');if(!q&&t.c&&!o.c)toast('💌 '+p.name+' ya hizo sus tareas');prev[p.name]={a:t.a,b:t.b,c:t.c}});others=a;if(view=='home')pres()}
+function watch(a,q){a.forEach(p=>{const t=(p.days||{})[today()]||{},o=prev[p.name]||{},n=nsc(t);if(!q&&n>(o.n||0))toast(n>=6?'🎉 '+p.name+' terminó toda la lección de hoy':'✨ '+p.name+' completó '+n+' de 6 secciones');prev[p.name]={n}});others=a;if(view=='home')pres()}
 function pres(){const e=$('#pres');if(!e)return;const now=Date.now(),mx=Math.max(1,S.xp,...others.map(p=>p.xp||0)),t=today();
 e.innerHTML=[{...S,name:cfg.name,me:1},...others].map(p=>{const d=(p.days||{})[t]||{},on=now-(p.seen||0)<90000,m=Math.round((now-(p.seen||0))/60000),
 st=p.me?'🟢 Conectado':on?'🟢 En línea'+(p.act?' · estudiando '+p.act:''):p.seen?'⚪ Visto hace '+(m<60?m+' min':Math.round(m/60)+' h'):'⚪ Sin conexión';
-return`<div class=card style="border-left:6px solid ${HC[p.house]||HC.g};padding:12px"><b>${esc(p.name)}${p.me?' (tú)':''}</b> · ${HN[p.house]||HN.g} · 🔥 ${p.streak||0}<br><span class=mut>${st}</span><br>Vocabulario ${d.a?'✅':'⬜'} · Ejercicios ${d.b?'✅':'⬜'} · Tareas ${d.c?'✅':'⬜'}<div class=bar style="margin:6px 0"><i style="width:${(p.xp||0)/mx*100}%;background:${HC[p.house]||HC.g}"></i></div><span class=mut>${p.xp||0} puntos · ${learned(p)} dominadas</span></div>`}).join('')+(db?'':'<p class=mut>Conecta Firebase para ver a tu pareja en vivo.</p>')}
+return`<div class=card style="border-left:6px solid ${HC[p.house]||HC.g};padding:12px"><b>${esc(p.name)}${p.me?' (tú)':''}</b> · ${HN[p.house]||HN.g} · 🔥 ${p.streak||0}<br><span class=mut>${st}</span><br>Lección: ${nsc(d)} de 6 · ${[0,1,2,3,4,5].map(k=>(d.sc||[])[k]?'✅':'⬜').join('')}<div class=bar style="margin:6px 0"><i style="width:${(p.xp||0)/mx*100}%;background:${HC[p.house]||HC.g}"></i></div><span class=mut>${p.xp||0} puntos · ${learned(p)} dominadas</span></div>`}).join('')+(db?'':'<p class=mut>Conecta Firebase para ver a tu pareja en vivo.</p>')}
 // ===== Fondo animado: velas flotantes y chispas =====
 (()=>{const c=$('#bg'),x=c.getContext('2d'),rd=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,C,Z;
 const R=()=>{W=c.width=innerWidth;H=c.height=innerHeight;C=[...Array(12)].map(()=>({x:Math.random()*W,y:Math.random()*H,s:.6+Math.random()*.8,p:Math.random()*9}));Z=[...Array(50)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:.1+Math.random()*.3,p:Math.random()*9}))};
